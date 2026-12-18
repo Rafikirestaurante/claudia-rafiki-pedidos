@@ -1,8 +1,7 @@
 export const RAFIKI_BUILD = {
-  version: "137.5-CARTERA-CUENTA-CLIENTE-IMPRESION-LEGIBLE-2026-11-13",
-  phase: "Fase 48B - Cuenta del cliente e impresión legible",
-  date: "2026-11-13",
-  notes: "Una sola subpestaña de cuenta del cliente e impresión térmica con separadores y texto legible.",
-  fase: "48B-CARTERA-CUENTA-CLIENTE"
+  version: "137.6-PEDIDOS-OFFLINE-VIGENTES-2026-12-18",
+  phase: "Fase 49 - Vencimiento de pedidos offline",
+  date: "2026-12-18",
+  notes: "Descarta pendientes de otros días en silencio y conserva ID y fecha en reintentos."
 };
 export const RAFIKI_APP_VERSION = RAFIKI_BUILD.version;
