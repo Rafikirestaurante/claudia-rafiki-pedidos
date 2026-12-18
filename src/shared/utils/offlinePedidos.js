@@ -1,3 +1,4 @@
+import { fechaColombiaYYYYMMDD } from "./fechasColombia";
 import { SELECT_PEDIDOS_ADMIN } from "../../services/pedidosService";
 import { conTiempoMaximo } from "./async";
 const STORAGE_KEY = 'rafikiPedidosPendientesOffline';
@@ -56,13 +57,24 @@ export function esRutaMesasInterna() {
   return window.location.pathname.replace(/\/$/, '') === '/mesas';
 }
 
+// El día original nunca se renueva al reintentar. Sin fecha verificable no se reenvía.
+export function pedidoOfflineVigente(registro, ahora = new Date()) {
+  const fechas = [registro.creado_en, registro.pedido?.created_at].filter(Boolean);
+  return fechas.length > 0 && fechas.every((fecha) => {
+    const instante = new Date(fecha);
+    return !Number.isNaN(instante.getTime()) && fechaColombiaYYYYMMDD(instante) === fechaColombiaYYYYMMDD(ahora);
+  });
+}
+
 export function leerPedidosPendientesOffline() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     const lista = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(lista)) return [];
 
-    return lista.map((registro) => ({
+    const vigentes = lista.filter((registro) => registro.estado === ESTADOS.ENVIADO || pedidoOfflineVigente(registro));
+    if (vigentes.length !== lista.length) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(vigentes));
+    return vigentes.map((registro) => ({
       estado: registro.estado || ESTADOS.PENDIENTE,
       historial_reintentos: Array.isArray(registro.historial_reintentos) ? registro.historial_reintentos : [],
       huella: registro.huella || crearHuellaPedido(registro.pedido),
@@ -123,7 +135,7 @@ export function guardarPedidoPendienteOffline(pedido, metadata = {}) {
     historial_reintentos: [],
     huella,
     origen: metadata.origen || 'mesas',
-    pedido
+    pedido: { ...pedido, created_at: pedido.created_at || new Date().toISOString() }
   };
 
   guardarLista([...pendientes, registro]);
@@ -180,7 +192,7 @@ function agregarEventoHistorial(registro, evento) {
 }
 
 function pedidoPuedeReenviarse(registro) {
-  if (registro.estado === ESTADOS.ENVIADO) return false;
+  if (!pedidoOfflineVigente(registro) || registro.estado === ESTADOS.ENVIADO) return false;
 
   if (registro.estado !== ESTADOS.ENVIANDO) return true;
 
@@ -200,6 +212,22 @@ export function esErrorDeConexion(error) {
     mensaje.includes('tardó demasiado') ||
     mensaje.includes('tardo demasiado')
   );
+}
+
+async function enviarPedidoOffline(supabase, registro) {
+  const pedido = { ...registro.pedido, created_at: registro.pedido.created_at || registro.creado_en };
+  // Un timeout puede ocurrir después del INSERT: reutilizar siempre el mismo ID.
+  if (!pedido.id) {
+    pedido.id = crypto.randomUUID();
+    actualizarPedidoPendienteOffline(registro.id_temporal, { pedido });
+  }
+  const previo = await supabase.from('pedidos').select(SELECT_PEDIDOS_ADMIN).eq('id', pedido.id).maybeSingle();
+  if (previo.error || previo.data) return previo;
+  const resultado = await supabase.from('pedidos').insert(pedido).select(SELECT_PEDIDOS_ADMIN).single();
+  if (resultado.error?.code === '23505') {
+    return supabase.from('pedidos').select(SELECT_PEDIDOS_ADMIN).eq('id', pedido.id).single();
+  }
+  return resultado;
 }
 
 export async function sincronizarPedidosPendientesOffline({ supabase, onPedidoSincronizado, onError, ids } = {}) {
@@ -228,7 +256,7 @@ export async function sincronizarPedidosPendientesOffline({ supabase, onPedidoSi
 
     try {
       const { data, error } = await conTiempoMaximo(
-        supabase.from('pedidos').insert(registro.pedido).select(SELECT_PEDIDOS_ADMIN).single(),
+        enviarPedidoOffline(supabase, registro),
         9000,
         'El reenvío del pedido pendiente'
       );
@@ -250,6 +278,10 @@ export async function sincronizarPedidosPendientesOffline({ supabase, onPedidoSi
         onPedidoSincronizado(data, registro);
       }
     } catch (error) {
+      if (error?.code === 'RF001' || !pedidoOfflineVigente(registro)) {
+        eliminarPedidoPendienteOffline(registro.id_temporal);
+        continue;
+      }
       actualizarPedidoPendienteOffline(registro.id_temporal, {
         estado: ESTADOS.ERROR,
         intentos,

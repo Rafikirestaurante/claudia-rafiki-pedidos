@@ -164,6 +164,8 @@ export function usePedidos({
     const total = calcularTotalItems(itemsValidos);
 
     const nuevoPedido = {
+      id: crypto.randomUUID(),
+      created_at: new Date().toISOString(),
       cliente: clienteNombre,
       cliente_nombre: clienteNombre,
       telefono: telefonoLimpio,
@@ -298,6 +300,8 @@ export function usePedidos({
     const total = calcularTotalItems(itemsValidos);
 
     const nuevoPedido = {
+      id: crypto.randomUUID(),
+      created_at: new Date().toISOString(),
       cliente: clienteLimpio,
       cliente_nombre: clienteLimpio,
       telefono: telefonoLimpio,
