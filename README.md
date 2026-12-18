@@ -1,3 +1,7 @@
+# 137.6-PEDIDOS-OFFLINE-VIGENTES-2026-12-18
+
+Ejecutar primero supabase/2026-12-18-fase49-pedidos-vigentes.sql en Supabase SQL Editor. Luego publicar el contenido de esta carpeta en GitHub. No requiere variables nuevas.
+
 # 137.4-FASE48-CARTERA-IMPRESION-80MM-2026-11-09
 
 El libro diario de cartera permite seleccionar rango de fechas y campos para imprimir en formato térmico de 80 mm.

@@ -1,6 +1,6 @@
 {
-  "version": "137.4-CARTERA-IMPRESION-80MM-2026-11-09",
-  "phase": "Fase 48 - Impresión de cartera en 80 mm",
-  "date": "2026-11-09",
-  "notes": "Libro diario con rango de fechas y selección de campos para impresión térmica."
+  "version": "137.6-PEDIDOS-OFFLINE-VIGENTES-2026-12-18",
+  "phase": "Fase 49 - Vencimiento de pedidos offline",
+  "date": "2026-12-18",
+  "notes": "Descarta pendientes de otros días en silencio y conserva ID y fecha en reintentos."
 }
