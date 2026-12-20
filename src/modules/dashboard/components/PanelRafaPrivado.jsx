@@ -374,7 +374,7 @@ export default function PanelRafaPrivado() {
       });
     }
 
-    lineas.push(``, `_Generado desde Rafiki Pedidos_`);
+    lineas.push(``, `_Generado desde Claudia_`);
     return lineas.join("\n");
   }
 
@@ -430,7 +430,7 @@ export default function PanelRafaPrivado() {
         </head>
         <body>
           <div class="header">
-            <h1>Informe Rafa · Rafiki Pedidos</h1>
+            <h1>Informe Rafa · Claudia</h1>
             <div class="muted">Periodo: ${escaparHtml(tituloPeriodo)} · Generado: ${escaparHtml(fechaGeneracion)}</div>
           </div>
 

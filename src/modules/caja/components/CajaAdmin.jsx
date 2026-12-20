@@ -828,7 +828,7 @@ export default function CajaAdmin() {
       mostrarAlertaRafiki({
         tipo: "error",
         titulo: "Impresión bloqueada",
-        mensaje: "No se pudo abrir la ventana de impresión. Permite las ventanas emergentes para Rafiki Pedidos e inténtalo nuevamente."
+        mensaje: "No se pudo abrir la ventana de impresión. Permite las ventanas emergentes para Claudia e inténtalo nuevamente."
       });
     }
   }

@@ -58,6 +58,7 @@ export default function GeneradorMenu({ pestanaInicial = "generador", onIrGenera
   const [guardandoHistorial, setGuardandoHistorial] = useState(false);
   const [historial, setHistorial] = useState([]);
   const [paginaHistorial, setPaginaHistorial] = useState(1);
+  const [categoriaHistorialAbierta, setCategoriaHistorialAbierta] = useState(null);
   const [cargandoHistorial, setCargandoHistorial] = useState(false);
   const [catalogoRestaurante, setCatalogoRestaurante] = useState(() => productosRestauranteFallback());
   const [fuenteCatalogo, setFuenteCatalogo] = useState("local");
@@ -864,28 +865,41 @@ export default function GeneradorMenu({ pestanaInicial = "generador", onIrGenera
             )}
           </div>
 
-          <div className="rotacion-menu-grid">
-            {rotacionInteligenteMenu.map((grupo) => (
-              <div key={grupo.key} className="box soft rotacion-menu-card">
-                <div className="rotacion-menu-title">
-                  <strong>{grupo.icono} {grupo.titulo}</strong>
-                  <span className="badge">{grupo.productos.length} productos</span>
+          <div className="rotacion-menu-grid rotacion-menu-acordeon">
+            {rotacionInteligenteMenu.map((grupo) => {
+              const abierto = categoriaHistorialAbierta === grupo.key;
+              const idContenido = `historial-menu-categoria-${grupo.key}`;
+              return (
+                <div key={grupo.key} className="box soft rotacion-menu-card rotacion-menu-acordeon-item">
+                  <button
+                    type="button"
+                    className="rotacion-menu-acordeon-boton"
+                    aria-expanded={abierto}
+                    aria-controls={idContenido}
+                    onClick={() => setCategoriaHistorialAbierta((actual) => actual === grupo.key ? null : grupo.key)}
+                  >
+                    <strong>{grupo.icono} {grupo.titulo}</strong>
+                    <span className="rotacion-menu-acordeon-detalle">
+                      <span className="badge">{grupo.productos.length} productos</span>
+                      <span className="rotacion-menu-acordeon-flecha" aria-hidden="true" />
+                    </span>
+                  </button>
+                  <div id={idContenido} hidden={!abierto} className="rotacion-menu-acordeon-contenido">
+                    {abierto && (grupo.productos.length ? (
+                      <table className="ultimo-uso-menu-tabla">
+                        <thead><tr><th>Producto</th><th>Último uso</th></tr></thead>
+                        <tbody>{grupo.productos.map((producto) => (
+                          <tr key={`${grupo.key}-${producto.nombre}`}>
+                            <td>{producto.nombre}</td>
+                            <td>{producto.fecha ? producto.fecha.split("-").reverse().join("/") : "Sin uso registrado"}</td>
+                          </tr>
+                        ))}</tbody>
+                      </table>
+                    ) : <p className="muted small">Sin productos en esta categoría.</p>)}
+                  </div>
                 </div>
-                <p className="muted small">Ordenados del uso más antiguo al más reciente.</p>
-                {grupo.productos.length ? (
-                  <table className="ultimo-uso-menu-tabla">
-                    <thead><tr><th>Producto</th><th>Último uso</th></tr></thead>
-                    <tbody>{grupo.productos.map((producto) => (
-                      <tr key={`${grupo.key}-${producto.nombre}`}>
-                        <td>{producto.nombre}</td>
-                        <td>{producto.fecha ? producto.fecha.split("-").reverse().join("/") : "Sin uso registrado"}</td>
-                      </tr>
-                    ))}</tbody>
-                  </table>
-                ) : <p className="muted small">Sin productos en esta categoría.</p>}
-
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="box soft rotacion-menu-card sugerencias-rotacion-menu" style={{ marginTop: 14 }}>

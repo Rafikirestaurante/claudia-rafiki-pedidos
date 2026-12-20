@@ -106,3 +106,15 @@
 .ultimo-uso-menu-tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
 .ultimo-uso-menu-tabla th, .ultimo-uso-menu-tabla td { padding: 8px 6px; text-align: left; border-bottom: 1px solid #fed7aa; overflow-wrap: anywhere; }
 .ultimo-uso-menu-tabla th:last-child, .ultimo-uso-menu-tabla td:last-child { width: 38%; }
+
+/* Historial: categorías compactas, con una sola lista abierta a la vez. */
+.rotacion-menu-acordeon { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.rotacion-menu-acordeon .rotacion-menu-acordeon-item { padding: 0; overflow: hidden; }
+.rotacion-menu-acordeon-boton { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 0; background: transparent; color: #7c2d12; text-align: left; font: inherit; cursor: pointer; }
+.rotacion-menu-acordeon-boton:hover, .rotacion-menu-acordeon-boton[aria-expanded="true"] { background: #fff0df; }
+.rotacion-menu-acordeon-boton:focus-visible { outline: 2px solid #c2410c; outline-offset: -3px; }
+.rotacion-menu-acordeon-detalle { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.rotacion-menu-acordeon-flecha { width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 3px 4px; }
+.rotacion-menu-acordeon-boton[aria-expanded="true"] .rotacion-menu-acordeon-flecha { transform: rotate(225deg); margin-top: 5px; }
+.rotacion-menu-acordeon-contenido { padding: 4px 14px 12px; }
+.rotacion-menu-acordeon-contenido[hidden] { display: none; }
