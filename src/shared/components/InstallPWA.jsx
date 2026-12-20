@@ -82,9 +82,9 @@ export default function InstallPWA() {
           cursor: 'pointer',
           fontFamily: 'Arial, sans-serif'
         }}
-        aria-label="Instalar Rafiki Pedidos"
+        aria-label="Instalar Claudia"
       >
-        📲 Instalar app
+        📲 Instalar Claudia
       </button>
 
       {(showIOSHelp || showAndroidHelp) && (
@@ -109,7 +109,7 @@ export default function InstallPWA() {
           }}
         >
           <div style={{ fontWeight: 900, marginBottom: 6 }}>
-            {showIOSHelp ? 'Instalar app en iPhone' : 'Instalar app en Android'}
+            {showIOSHelp ? 'Instalar Claudia en iPhone' : 'Instalar Claudia en Android'}
           </div>
           <div style={{ fontSize: 14, lineHeight: 1.45, color: '#44403c' }}>
             {showIOSHelp

@@ -12,7 +12,7 @@ export default function PWAClearCacheButton({ className = '', compact = false })
 
     const confirmar = await confirmarRafiki({
       tipo: 'advertencia',
-      titulo: 'Actualizar Rafiki en este dispositivo',
+      titulo: 'Actualizar Claudia en este dispositivo',
       mensaje: 'Se limpiará la caché y se cargará la versión más reciente.\nHazlo cuando no estés registrando un pedido.',
       textoConfirmar: 'Limpiar y actualizar'
     });
@@ -27,7 +27,7 @@ export default function PWAClearCacheButton({ className = '', compact = false })
       mostrarAvisoRafiki({
         tipo: 'warning',
         titulo: 'Actualización parcial',
-        mensaje: 'No se pudo limpiar toda la caché. Rafiki recargará la página para intentar completar la actualización.'
+        mensaje: 'No se pudo limpiar toda la caché. Claudia recargará la página para intentar completar la actualización.'
       });
       window.setTimeout(() => window.location.reload(), 900);
     }

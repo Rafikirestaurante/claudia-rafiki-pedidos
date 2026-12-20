@@ -119,7 +119,7 @@ export async function limpiarCachesPWA({ borrarTodo = false } = {}) {
     const nombres = await window.caches.keys();
     await Promise.all(
       nombres
-        .filter((nombre) => borrarTodo || /rafiki|workbox|vite|pwa|precache|runtime/i.test(nombre))
+        .filter((nombre) => borrarTodo || /rafiki|claudia|workbox|vite|pwa|precache|runtime/i.test(nombre))
         .map((nombre) => window.caches.delete(nombre))
     );
   }

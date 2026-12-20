@@ -157,7 +157,7 @@ export function ConfirmModal({
 export function AlertModal({
   abierto,
   tipo = "info",
-  titulo = "Aviso Rafiki",
+  titulo = "Aviso Claudia",
   mensaje = "",
   textoCerrar = "Entendido",
   onCerrar
@@ -204,7 +204,7 @@ export function useAlertaRafiki() {
   const mostrar = useCallback((configuracion = {}) => {
     setOpciones({
       tipo: "info",
-      titulo: "Aviso Rafiki",
+      titulo: "Aviso Claudia",
       mensaje: "",
       textoCerrar: "Entendido",
       ...configuracion
@@ -279,7 +279,7 @@ export function RafikiAvisos({ avisos = [], onCerrar }) {
   if (!avisos.length) return null;
 
   return (
-    <div className="rafiki-avisos-region" role="region" aria-label="Mensajes de Rafiki">
+    <div className="rafiki-avisos-region" role="region" aria-label="Mensajes de Claudia">
       {avisos.map((aviso) => {
         const tipo = normalizarTipoAviso(aviso.tipo);
         const configuracion = TIPOS_AVISO_RAFIKI[tipo];

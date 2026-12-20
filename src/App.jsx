@@ -848,8 +848,8 @@ export default function App() {
                   <div>
                     <div className="brand">
                       {vista === "cliente" || vista === "clienteBeta" || vista === "confirmacion"
-                        ? "Rafiki Pedidos"
-                        : "🍽️ Rafiki Pedidos"}
+                        ? "Claudia"
+                        : "🍽️ Claudia"}
                     </div>
                   </div>
                 </header>

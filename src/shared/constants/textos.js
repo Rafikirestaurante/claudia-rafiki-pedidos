@@ -9,15 +9,15 @@ export const BOTONES = {
 };
 
 export const TEXTOS_APP = {
-  BIENVENIDA_TITULO: "Bienvenido a Rafiki",
+  BIENVENIDA_TITULO: "Claudia · Gestión Rafiki",
   BIENVENIDA_DESCRIPCION: "Escoge tu almuerzo del día, selecciona tus acompañantes y envíanos tu pedido por WhatsApp.",
-  PANEL_ADMIN_MARCA: "🔐 Panel Rafiki",
+  PANEL_ADMIN_MARCA: "🔐 Claudia · Gestión Rafiki",
   PANEL_ADMIN_TITULO: "Acceso administrativo",
   PANEL_ADMIN_DESCRIPCION: "Ingresa la clave para ver pedidos y editar el menú diario.",
   CLAVE_PANEL: "Clave del panel",
   CLAVE_PLACEHOLDER: "Escribe la clave",
   CARGANDO_SECCION: "Cargando sección...",
-  CARGANDO_SECCION_DETALLE: "Preparando esta parte de Rafiki Pedidos.",
+  CARGANDO_SECCION_DETALLE: "Preparando esta parte de Claudia.",
 };
 
 export const MENSAJES_PEDIDOS = {

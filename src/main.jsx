@@ -27,7 +27,7 @@ if (rutaPublicaCliente) {
 }
 
 createRoot(document.getElementById("root")).render(
-  <ErrorBoundary nombreModulo="Rafiki Pedidos" usarRecuperacionPWA>
+  <ErrorBoundary nombreModulo="Claudia" usarRecuperacionPWA>
     {rutaKiara ? (
       <Suspense fallback={<div role="status">Abriendo Kiara…</div>}>
         <div className="app kiara-app">

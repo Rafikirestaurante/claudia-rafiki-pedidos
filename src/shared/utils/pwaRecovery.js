@@ -30,7 +30,7 @@ export function mostrarPantallaRecuperacionPWA(error) {
     <div style="min-height:100vh;background:#fff7ed;padding:22px;font-family:Arial,sans-serif;color:#431407;box-sizing:border-box;">
       <div style="max-width:680px;margin:38px auto;background:white;border:2px solid #fed7aa;border-radius:22px;padding:22px;box-shadow:0 18px 45px rgba(0,0,0,.15);">
         <div style="font-size:38px;margin-bottom:8px;">⚠️</div>
-        <h1 style="margin:0 0 10px;color:#9a3412;font-size:24px;">Rafiki Pedidos no pudo abrir correctamente</h1>
+        <h1 style="margin:0 0 10px;color:#9a3412;font-size:24px;">Claudia no pudo abrir correctamente</h1>
         <p style="line-height:1.45;margin:0 0 14px;">Esto suele pasar cuando el navegador conserva una versión antigua de la PWA, del Service Worker o de los archivos de JavaScript.</p>
         <div style="background:#fef2f2;color:#7f1d1d;border-radius:14px;padding:12px;font-size:13px;white-space:pre-wrap;margin-bottom:14px;">${mensaje.replace(/[<>&]/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</div>
         <button id="rafiki-reset-pwa" style="width:100%;border:none;border-radius:999px;background:#f97316;color:white;font-size:17px;font-weight:900;padding:14px 18px;cursor:pointer;">Limpiar caché y abrir de nuevo</button>

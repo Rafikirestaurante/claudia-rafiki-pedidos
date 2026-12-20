@@ -24,7 +24,7 @@ async function borrarCachesRafiki() {
   const nombres = await window.caches.keys();
   await Promise.all(
     nombres
-      .filter((nombre) => /rafiki|workbox|vite|pwa|precache|runtime/i.test(nombre))
+      .filter((nombre) => /rafiki|claudia|workbox|vite|pwa|precache|runtime/i.test(nombre))
       .map((nombre) => window.caches.delete(nombre))
   );
 }

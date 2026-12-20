@@ -73,8 +73,8 @@ export default class ErrorBoundary extends React.Component {
     if (this.state.error) {
       const mensaje = obtenerMensajeError(this.state.error);
       const titulo =
-        nombreModulo === "Rafiki Pedidos"
-          ? "Rafiki Pedidos no pudo iniciar correctamente"
+        nombreModulo === "Claudia"
+          ? "Claudia no pudo iniciar correctamente"
           : `No se pudo cargar ${nombreModulo}`;
 
       return (

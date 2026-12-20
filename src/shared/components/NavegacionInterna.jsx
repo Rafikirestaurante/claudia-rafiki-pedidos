@@ -9,6 +9,7 @@ export default function NavegacionInterna({ vistaActual = "", rutaActual = "", n
 
   return (
     <div className="nav nav-wrap navegacion-interna" aria-label="Navegación principal interna">
+      <span className="claudia-app-brand" title="Claudia · Gestión Rafiki">Claudia</span>
       {opciones.map((opcion) => {
         const consultaMesas = rutaActual === "/pedidos-hoy/mesas";
         const activa = opcion.id === "consulta-mesas" ? consultaMesas && vistaActual === "pedidos" : vistaActual === opcion.id && !(opcion.id === "pedidos" && consultaMesas);
