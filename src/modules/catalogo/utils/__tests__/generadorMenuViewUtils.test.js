@@ -62,4 +62,17 @@ describe("generadorMenuViewUtils", () => {
     ]);
   });
 
+  it("conserva el último uso de acompañantes y platos con registros desordenados", () => {
+    const mapa = crearMapaUltimoUsoMenu([
+      { fecha: "2026-12-20", platos: [{ nombre: "Pollo guisado" }], acompanantes: ["Arroz blanco"] },
+      { fecha: "2026-08-01", platos: [], acompanantes: ["Arroz blanco", "Ensalada"] },
+      { fecha: "2026-12-19", platos: [{ nombre: "Pollo guisado" }] },
+    ]);
+    expect(mapa.get("arroz blanco")).toBe("2026-12-20");
+    expect(mapa.get("pollo guisado")).toBe("2026-12-20");
+    expect(ordenarProductosPorUltimoUso(["Arroz blanco", "Ensalada", "Papa"], mapa))
+      .toEqual(["Papa", "Ensalada", "Arroz blanco"]);
+    expect(categoriaRotacionMenu({ categoria: "Acompañantes", nombre: "Arroz blanco" })).toBe("acompanantes");
+  });
+
 });

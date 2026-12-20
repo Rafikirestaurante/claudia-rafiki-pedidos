@@ -102,3 +102,7 @@
           .resumen-plato-row { grid-template-columns: 1fr 92px; }
           .resumen-row-actions { grid-column: 1 / -1; justify-content: flex-start; }
         }
+
+.ultimo-uso-menu-tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ultimo-uso-menu-tabla th, .ultimo-uso-menu-tabla td { padding: 8px 6px; text-align: left; border-bottom: 1px solid #fed7aa; overflow-wrap: anywhere; }
+.ultimo-uso-menu-tabla th:last-child, .ultimo-uso-menu-tabla td:last-child { width: 38%; }

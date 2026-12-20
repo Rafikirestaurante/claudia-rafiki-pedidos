@@ -107,6 +107,7 @@ export function categoriaRotacionMenu(producto) {
   const categoria = normalizarTextoCatalogo(producto?.categoria || "");
   const nombre = normalizarTextoCatalogo(producto?.nombre || producto);
 
+  if (categoria.includes("acompanante")) return "acompanantes";
   if (categoria.includes("sopa") || esSopaResumen(nombre)) return "sopas";
   if (categoria.includes("pasta") || nombre.startsWith("pastas")) return "pastas";
   if (categoria.includes("guiso")) return "guisos";
@@ -135,7 +136,7 @@ export function crearMapaUltimoUsoMenu(historial = []) {
   historial.forEach((registro) => {
     const fecha = String(registro?.fecha || "").trim();
     if (!fecha) return;
-    obtenerNombresHistorialRotacion(registro).forEach((nombre) => {
+    [...obtenerNombresHistorialRotacion(registro), ...(Array.isArray(registro.acompanantes) ? registro.acompanantes : [])].forEach((nombre) => {
       const clave = normalizarTextoCatalogo(nombre);
       if (!clave) return;
       const fechaAnterior = ultimoUso.get(clave);

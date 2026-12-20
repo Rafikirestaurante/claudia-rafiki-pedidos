@@ -25,14 +25,12 @@ import {
   categoriaRotacionMenu,
   crearMapaUltimoUsoMenu,
   esProductoOcultoGenerador,
-  fechaDentroDeRangoMenu,
   filtrarCatalogoMenu,
   nombreVisualPlato,
   normalizarTextoCatalogo,
   ordenarAcompanantesResumen,
   ordenarPlatosResumen,
   ordenarProductosPorUltimoUso,
-  ordenarProductosUsadosRecientemente,
   productosRestauranteFallback,
   tipoAlertaGenerador,
   tituloAlertaGenerador,
@@ -219,58 +217,33 @@ export default function GeneradorMenu({ pestanaInicial = "generador", onIrGenera
   }, [modoInformeMenus, fechaInformeMenu, fechaInicioInformeMenu, fechaFinInformeMenu]);
 
   const rotacionInteligenteMenu = useMemo(() => {
-    const DIAS_RECIENTES = 5;
     const configuracion = [
       { key: "platos", titulo: "Platos", icono: "🍽️" },
       { key: "guisos", titulo: "Guisos", icono: "🥘" },
       { key: "sopas", titulo: "Sopas", icono: "🍲" },
-      { key: "pastas", titulo: "Pastas", icono: "🍝" }
+      { key: "pastas", titulo: "Pastas", icono: "🍝" },
+      { key: "acompanantes", titulo: "Acompañantes", icono: "🥗" }
     ];
-
     const mapaUltimoUso = crearMapaUltimoUsoMenu(historial);
-
-    const catalogoPorCategoria = configuracion.reduce((acc, item) => {
-      acc[item.key] = catalogoRestaurante
-        .filter((producto) => producto.linea === "Restaurante" && producto.activo !== false && producto.agotado !== true)
-        .filter((producto) => !esProductoOcultoGenerador(producto))
-        .filter((producto) => categoriaRotacionMenu(producto) === item.key);
-      return acc;
-    }, {});
-
     return configuracion.map((config) => {
-      const productosCategoria = catalogoPorCategoria[config.key] || [];
-      const usadosProductos = ordenarProductosUsadosRecientemente(
-        productosCategoria.filter((producto) => {
-          const ultimoUso = mapaUltimoUso.get(normalizarTextoCatalogo(producto.nombre));
-          return fechaDentroDeRangoMenu(ultimoUso, DIAS_RECIENTES);
-        }),
-        mapaUltimoUso
+      const productos = catalogoRestaurante.filter((producto) =>
+        producto.linea === "Restaurante" && producto.activo !== false &&
+        !esProductoOcultoGenerador(producto) && categoriaRotacionMenu(producto) === config.key
       );
-      const noUsadosProductos = ordenarProductosPorUltimoUso(
-        productosCategoria.filter((producto) => {
-          const ultimoUso = mapaUltimoUso.get(normalizarTextoCatalogo(producto.nombre));
-          return !fechaDentroDeRangoMenu(ultimoUso, DIAS_RECIENTES);
-        }),
-        mapaUltimoUso
-      );
-
       return {
         ...config,
-        dias: DIAS_RECIENTES,
-        usados: usadosProductos.map((producto) => producto.nombre),
-        noUsados: noUsadosProductos.map((producto) => producto.nombre),
-        totalCatalogo: productosCategoria.length
+        productos: ordenarProductosPorUltimoUso(productos, mapaUltimoUso).map((producto) => ({
+          nombre: producto.nombre,
+          fecha: mapaUltimoUso.get(normalizarTextoCatalogo(producto.nombre)) || null
+        }))
       };
     });
   }, [catalogoRestaurante, historial]);
 
   const sugerenciasRotacionMenu = useMemo(() => (
     rotacionInteligenteMenu.map((grupo) => ({
-      key: grupo.key,
-      titulo: grupo.titulo,
-      icono: grupo.icono,
-      dias: grupo.dias,
-      sugeridos: grupo.noUsados.slice(0, 4)
+      ...grupo,
+      sugeridos: grupo.productos.slice(0, 4).map((producto) => producto.nombre)
     }))
   ), [rotacionInteligenteMenu]);
 
@@ -430,6 +403,12 @@ export default function GeneradorMenu({ pestanaInicial = "generador", onIrGenera
       } else {
         lineas.push("• Sin platos registrados");
       }
+      lineas.push("Acompañantes:");
+      if (Array.isArray(registro.acompanantes) && registro.acompanantes.length) {
+        registro.acompanantes.forEach((nombre) => lineas.push(`• ${nombre}`));
+      } else {
+        lineas.push("• Sin acompañantes registrados");
+      }
       lineas.push("");
     });
 
@@ -539,12 +518,21 @@ export default function GeneradorMenu({ pestanaInicial = "generador", onIrGenera
 
   async function cargarHistorialGenerador(opciones = {}) {
     setCargandoHistorial(true);
-    const { data, error } = await supabase
-      .from("historial_generador_menu")
-      .select("id, fecha, platos, acompanantes, observaciones, creado_en")
-      .order("fecha", { ascending: false })
-      .order("creado_en", { ascending: false })
-      .limit(60);
+    // Leer todas las páginas: el último uso puede estar fuera de los últimos 60 menús.
+    const data = [];
+    let error = null;
+    const tamanoPagina = 500;
+    for (let desde = 0; ; desde += tamanoPagina) {
+      const resultado = await supabase.from("historial_generador_menu")
+        .select("id, fecha, platos, acompanantes, observaciones, creado_en")
+        .order("fecha", { ascending: false })
+        .order("creado_en", { ascending: false })
+        .order("id", { ascending: false })
+        .range(desde, desde + tamanoPagina - 1);
+      if (resultado.error) { error = resultado.error; break; }
+      data.push(...(resultado.data || []));
+      if ((resultado.data || []).length < tamanoPagina) break;
+    }
 
     if (error) {
       registrarErrorSupabase("cargar historial del generador", error);
@@ -675,7 +663,11 @@ export default function GeneradorMenu({ pestanaInicial = "generador", onIrGenera
     const acompanantesRegistro = Array.isArray(registro?.acompanantes) ? registro.acompanantes : [];
 
     try {
-      window.sessionStorage?.setItem("rafikiMenuHistorialParaEditar", JSON.stringify(registro));
+      window.sessionStorage?.setItem("rafikiMenuHistorialParaEditar", JSON.stringify({
+        fechaMenu: registro.fecha,
+        platos: platosRegistro,
+        acompanantes: acompanantesRegistro.join("\n")
+      }));
     } catch {
       // Si el almacenamiento no está disponible, se conserva el flujo normal.
     }
@@ -763,7 +755,7 @@ export default function GeneradorMenu({ pestanaInicial = "generador", onIrGenera
             <div>
               <strong>Historial y rotación inteligente de menú</strong>
               <p className="muted small" style={{ marginBottom: 0 }}>
-                Revisa los últimos menús y detecta qué productos se han usado durante los últimos 5 días. El resto queda en “No usados recientemente”, ordenado desde el que lleva más tiempo sin usarse hasta el de uso más reciente.
+                Consulta los menús con sus acompañantes y el catálogo por último uso: primero los productos sin uso registrado y luego desde la fecha más antigua hasta la más reciente.
               </p>
             </div>
             <button type="button" className="button light" onClick={() => cargarHistorialGenerador({ cargarUltimo: false })} disabled={cargandoHistorial}>
@@ -858,6 +850,10 @@ export default function GeneradorMenu({ pestanaInicial = "generador", onIrGenera
                             ) : (
                               <span className="muted small">Sin platos</span>
                             )}
+                            <strong>Acompañantes</strong>
+                            {Array.isArray(registro.acompanantes) && registro.acompanantes.length ? (
+                              <ul>{registro.acompanantes.map((nombre, index) => <li key={`acompanante-${index}`}>{nombre}</li>)}</ul>
+                            ) : <p className="muted small">Sin acompañantes registrados</p>}
                           </td>
                         );
                       })}
@@ -873,28 +869,21 @@ export default function GeneradorMenu({ pestanaInicial = "generador", onIrGenera
               <div key={grupo.key} className="box soft rotacion-menu-card">
                 <div className="rotacion-menu-title">
                   <strong>{grupo.icono} {grupo.titulo}</strong>
-                  <span className="badge">Últimos {grupo.dias} días</span>
+                  <span className="badge">{grupo.productos.length} productos</span>
                 </div>
-                <p className="muted small">Catálogo activo: {grupo.totalCatalogo} · Usados: {grupo.usados.length} · Sin usar: {grupo.noUsados.length}</p>
+                <p className="muted small">Ordenados del uso más antiguo al más reciente.</p>
+                {grupo.productos.length ? (
+                  <table className="ultimo-uso-menu-tabla">
+                    <thead><tr><th>Producto</th><th>Último uso</th></tr></thead>
+                    <tbody>{grupo.productos.map((producto) => (
+                      <tr key={`${grupo.key}-${producto.nombre}`}>
+                        <td>{producto.nombre}</td>
+                        <td>{producto.fecha ? producto.fecha.split("-").reverse().join("/") : "Sin uso registrado"}</td>
+                      </tr>
+                    ))}</tbody>
+                  </table>
+                ) : <p className="muted small">Sin productos en esta categoría.</p>}
 
-                <div className="rotacion-menu-columns">
-                  <div>
-                    <h4>Usados recientemente</h4>
-                    {grupo.usados.length ? (
-                      <ul>
-                        {grupo.usados.map((nombre) => <li key={`${grupo.key}-usado-${nombre}`}>{nombre}</li>)}
-                      </ul>
-                    ) : <p className="muted small">Sin uso reciente.</p>}
-                  </div>
-                  <div>
-                    <h4>No usados recientemente</h4>
-                    {grupo.noUsados.length ? (
-                      <ul>
-                        {grupo.noUsados.map((nombre) => <li key={`${grupo.key}-no-${nombre}`}>{nombre}</li>)}
-                      </ul>
-                    ) : <p className="muted small">Todos han rotado en el rango.</p>}
-                  </div>
-                </div>
               </div>
             ))}
           </div>
@@ -905,7 +894,7 @@ export default function GeneradorMenu({ pestanaInicial = "generador", onIrGenera
               <span className="badge">Rotación inteligente</span>
             </div>
             <p className="muted small">
-              Basado en productos no usados recientemente · Sugerencias: {totalSugerenciasRotacionMenu}
+              Basado en los primeros productos de cada listado por último uso · Sugerencias: {totalSugerenciasRotacionMenu}
             </p>
 
             {totalSugerenciasRotacionMenu > 0 ? (
@@ -913,7 +902,7 @@ export default function GeneradorMenu({ pestanaInicial = "generador", onIrGenera
                 {sugerenciasRotacionMenu.map((grupo) => (
                   <div key={`sugerencia-${grupo.key}`} className="sugerencia-rotacion-categoria">
                     <h4>{grupo.icono} {grupo.titulo}</h4>
-                    <p className="muted small" style={{ marginTop: 0 }}>Últimos {grupo.dias} días</p>
+                    <p className="muted small" style={{ marginTop: 0 }}>Prioridad por antigüedad de uso</p>
                     {grupo.sugeridos.length ? (
                       <ul>
                         {grupo.sugeridos.map((nombre) => (
@@ -952,6 +941,7 @@ export default function GeneradorMenu({ pestanaInicial = "generador", onIrGenera
                       title="Cargar este menú en la pestaña Generador de menú"
                     >
                       <strong>{registro.fecha}</strong>
+                      <span>{Array.isArray(registro.acompanantes) && registro.acompanantes.length ? registro.acompanantes.join(" · ") : "Sin acompañantes registrados"}</span>
                       <span>{Array.isArray(registro.platos) ? registro.platos.length : 0} platos · {Array.isArray(registro.acompanantes) ? registro.acompanantes.length : 0} acompañantes</span>
                     </button>
                   ))}

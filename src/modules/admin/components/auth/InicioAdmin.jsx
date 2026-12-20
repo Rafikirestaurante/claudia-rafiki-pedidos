@@ -5,7 +5,7 @@ export function InicioRafiki({ navegar }) {
   return (
     <main className="welcome">
       <section className="welcome-card">
-        <img src="/logo-rafiki.png" alt="Rafiki Restaurante" className="welcome-logo" />
+        <img src="/claudia-icon-192.png" alt="Claudia · Gestión Rafiki" className="welcome-logo" />
         <h2>{TEXTOS_APP.BIENVENIDA_TITULO}</h2>
         <p>{TEXTOS_APP.BIENVENIDA_DESCRIPCION}</p>
 
