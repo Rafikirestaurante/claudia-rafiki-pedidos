@@ -1,3 +1,7 @@
+# 137.8-CLAUDIA-HISTORIAL-MENU-2026-12-20
+
+Claudia · Gestión Rafiki. Actualización de nombre e icono; no requiere SQL ni nuevas variables.
+
 # 137.6-PEDIDOS-OFFLINE-VIGENTES-2026-12-18
 
 Ejecutar primero supabase/2026-12-18-fase49-pedidos-vigentes.sql en Supabase SQL Editor. Luego publicar el contenido de esta carpeta en GitHub. No requiere variables nuevas.

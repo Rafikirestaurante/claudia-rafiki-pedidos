@@ -4,10 +4,10 @@ import { VitePWA } from "vite-plugin-pwa";
 
 const rafikiManifest = {
   id: "/mesas",
-  name: "Rafiki Pedidos",
-  short_name: "Rafiki",
+  name: "Claudia",
+  short_name: "Claudia",
   description:
-    "Aplicación PWA interna de Rafiki Pedidos. Al instalarse abre por defecto en Panel Mesas y valida sesión para accesos administrativos.",
+    "Claudia · Gestión Rafiki. Pedidos, mesas y administración del restaurante.",
   lang: "es",
   start_url: "/mesas?app=mesas",
   scope: "/",
@@ -19,13 +19,13 @@ const rafikiManifest = {
   categories: ["food", "business", "productivity"],
   icons: [
     {
-      src: "/icon-192.png",
+      src: "/claudia-icon-192.png",
       sizes: "192x192",
       type: "image/png",
       purpose: "any maskable"
     },
     {
-      src: "/icon-512.png",
+      src: "/claudia-icon-512.png",
       sizes: "512x512",
       type: "image/png",
       purpose: "any maskable"
@@ -37,28 +37,28 @@ const rafikiManifest = {
       short_name: "Mesas",
       description: "Abrir el panel de mesas para meseros.",
       url: "/mesas?source=pwa-shortcut",
-      icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }]
+      icons: [{ src: "/claudia-icon-192.png", sizes: "192x192", type: "image/png" }]
     },
     {
       name: "Pedidos de hoy",
       short_name: "Pedidos",
       description: "Abrir el panel administrativo de pedidos.",
       url: "/admin?source=pwa-shortcut",
-      icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }]
+      icons: [{ src: "/claudia-icon-192.png", sizes: "192x192", type: "image/png" }]
     },
     {
       name: "Gerencia",
       short_name: "Gerencia",
       description: "Abrir la sección privada de Gerencia.",
       url: "/gerencia?source=pwa-shortcut",
-      icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }]
+      icons: [{ src: "/claudia-icon-192.png", sizes: "192x192", type: "image/png" }]
     },
     {
       name: "Gastos rápidos",
       short_name: "Gastos",
       description: "Abrir Gerencia para registrar gastos.",
       url: "/gerencia?source=pwa-shortcut&tab=gastos",
-      icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }]
+      icons: [{ src: "/claudia-icon-192.png", sizes: "192x192", type: "image/png" }]
     }
   ]
 };
@@ -84,7 +84,7 @@ export default defineConfig({
     VitePWA({
       registerType: "prompt",
       injectRegister: false,
-      includeAssets: ["favicon.ico", "logo-rafiki.png", "icon-180.png", "icon-192.png", "icon-512.png"],
+      includeAssets: ["favicon.ico", "logo-rafiki.png", "claudia-icon-180.png", "claudia-icon-192.png", "claudia-icon-512.png"],
       manifest: rafikiManifest,
       workbox: {
         skipWaiting: false,

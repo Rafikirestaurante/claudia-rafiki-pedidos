@@ -1,6 +1,6 @@
 {
-  "version": "137.6-PEDIDOS-OFFLINE-VIGENTES-2026-12-18",
-  "phase": "Fase 49 - Vencimiento de pedidos offline",
-  "date": "2026-12-18",
-  "notes": "Descarta pendientes de otros días en silencio y conserva ID y fecha en reintentos."
+  "version": "137.8-CLAUDIA-HISTORIAL-MENU-2026-12-20",
+  "phase": "Fase 50 - Claudia · Gestión Rafiki",
+  "date": "2026-12-20",
+  "notes": "Historial de acompañantes y listados por fecha de último uso."
 }

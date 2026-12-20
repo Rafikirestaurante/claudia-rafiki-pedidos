@@ -1,18 +1,89 @@
 {
-  "id": "/",
-  "name": "Rafiki Movimientos y Facturas",
-  "short_name": "Rafiki MF",
-  "description": "Control documental de movimientos bancarios y facturas electrónicas.",
-  "lang": "es-CO",
-  "start_url": "/",
+  "id": "/mesas",
+  "name": "Claudia",
+  "short_name": "Claudia",
+  "description": "Claudia · Gestión Rafiki. Pedidos, mesas y administración del restaurante.",
+  "start_url": "/mesas?app=mesas",
   "scope": "/",
   "display": "standalone",
-  "orientation": "any",
-  "theme_color": "#102a43",
-  "background_color": "#f4f7fa",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#fff4e6",
+  "theme_color": "#f97316",
+  "categories": [
+    "food",
+    "business",
+    "productivity"
+  ],
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "/claudia-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/claudia-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Panel mesas",
+      "short_name": "Mesas",
+      "description": "Abrir el panel de mesas para meseros.",
+      "url": "/mesas?source=pwa-shortcut",
+      "icons": [
+        {
+          "src": "/claudia-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Pedidos de hoy",
+      "short_name": "Pedidos",
+      "description": "Abrir el panel administrativo de pedidos.",
+      "url": "/admin?source=pwa-shortcut",
+      "icons": [
+        {
+          "src": "/claudia-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Gerencia",
+      "short_name": "Gerencia",
+      "description": "Abrir la sección privada de Gerencia.",
+      "url": "/gerencia?source=pwa-shortcut",
+      "icons": [
+        {
+          "src": "/claudia-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Gastos rápidos",
+      "short_name": "Gastos",
+      "description": "Abrir Gerencia para registrar gastos.",
+      "url": "/gerencia?source=pwa-shortcut&tab=gastos",
+      "icons": [
+        {
+          "src": "/claudia-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
